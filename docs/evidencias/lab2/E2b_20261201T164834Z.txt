@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E017 · repo=igallego9-stack/reservasalud · rama=main · commit=76733c0 · hora=2026-12-01T16:48:34Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28493791,"name":"main protegida","target":"branch","source_type":"Repository","source":"igallego9-stack/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YMHlSzgGyx98","_links":{"self":{"href":"https://api.github.com/repos/igallego9-stack/reservasalud/rulesets/28493791"},"html":{"href":"https://github.com/igallego9-stack/reservasalud/rules/28493791"}},"created_at":"2026-12-01T17:39:27.510+01:00","updated_at":"2026-12-01T17:39:27.556+01:00"}]
+== CÓDIGO DE SALIDA: 0
