@@ -1,0 +1,11 @@
+== EVIDENCIA E13b · alumno=E017 · repo=igallego9-stack/reservasalud · rama=ci/gates-g0-g2 · commit=dfa099c · hora=2026-12-03T16:08:34Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks 20
+
+G1 · Build, estilo, arquitectura y pruebas	pass	48s	https://github.com/igallego9-stack/reservasalud/actions/runs/47140554081/job/144374539995	
+G1 · SAST (Semgrep)	pass	23s	https://github.com/igallego9-stack/reservasalud/actions/runs/47140554081/job/144374539615	
+G1 · SCA (Trivy)	pass	21s	https://github.com/igallego9-stack/reservasalud/actions/runs/47140554081/job/144374540047	
+G2 · SonarQube Cloud (Sonar way)	pass	3m47s	https://github.com/igallego9-stack/reservasalud/actions/runs/47140554081/job/144375162307	
+SonarCloud Code Analysis	pass	20s	https://sonarcloud.io/dashboard?id=igallego9-stack_reservasalud&pullRequest=20	
+
+== CÓDIGO DE SALIDA: 0
