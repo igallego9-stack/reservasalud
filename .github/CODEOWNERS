@@ -1,0 +1,11 @@
+
+# G3 · Propietarios del código de ReservaSalud.
+# Con el ruleset de main («Require review from Code Owners»), todo PR necesita la aprobación
+# de un propietario que NO sea su autor.
+*                   @igallego9-stack @Carlos-PC05
+
+# El plan de ACS y los gates cambian las reglas del juego: mismos propietarios, pero
+# se listan aparte para que se vea en la revisión que el cambio les afecta.
+/docs/quality/      @igallego9-stack @Carlos-PC05
+/.github/           @igallego9-stack @Carlos-PC05
+/pyproject.toml     @igallego9-stack @Carlos-PC05
