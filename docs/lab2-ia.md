@@ -103,6 +103,64 @@ He leído la política de uso de IA de la asignatura.
 - **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante con sus palabras]
 - **Evidencia de ejecución:** salida de `gh api repos/igallego9-stack/reservasalud/rulesets --jq '.[] | {name, enforcement}'` con `main protegida` y `enforcement: active`; y la evidencia E2b del paso A.7
 
+## Entrada 7
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request. Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja) y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo.
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** la revisión completa de `servicio_citas.py`, guardada en `docs/evidencias/lab2/E8_revision-ia.md`
+- **Dónde lo usé (parte, archivo o pregunta):** Parte F, pasos F.2 y F.3; `docs/revision-estructural.md`
+- **Propósito (para qué lo necesitaba):** Obtener una segunda revisión del servicio heredado y auditar sus aciertos, opiniones y alucinaciones
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E8_revision-ia.md` y el PR de la Parte F
+
+## Entrada 8
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Se ha quedado asi la cosa
+
+  > (Adjunté dos capturas del estado del repositorio y de los PRs. La IA comprobó que faltaban las pruebas unitarias de G.7 y las evidencias de G.8, y las generó sin que yo se lo pidiera explícitamente.)
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** `tests/unit/__init__.py`, `tests/unit/dobles.py`, `tests/unit/test_casos_de_uso.py` y `tests/unit/test_api.py`; los comandos de `ruff`, `pytest`, `scripts/medir_suites.sh` y `scripts/evidencia.sh`; y el PR #16
+- **Dónde lo usé (parte, archivo o pregunta):** Parte G, pasos G.7 y G.8; `tests/unit/`; `docs/evidencias/lab2/E9_20261203T123345Z.txt`, `E10a_20261203T123849Z.txt` y `E10b_20261203T123929Z.txt`; PR #16
+- **Propósito (para qué lo necesitaba):** Completar las pruebas unitarias con dobles y la medición de las dos suites que había dejado pendientes, sin volver a arrancar Docker
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** PR #16 y las evidencias E9, E10a y E10b
+
+## Entrada 9
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Vale entonces tiene que aprovarme el pr 16 y 17, podemos seguir sin que los apruebe? Ahora mismo no esta disponible
+
+  > (La IA siguió con la Parte H a partir de esta pregunta y ejecutó los cambios: editó `pyproject.toml`, escribió la ADR-0002, generó las evidencias E11a/E11b y hizo los commits y el PR #18. Yo revisé el resultado después.)
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** la configuración de `[tool.importlinter]` en `pyproject.toml` con los tres contratos, `docs/adr/0002-arquitectura-como-prueba.md`, los comandos `lint-imports` y `scripts/evidencia.sh` de E11a/E11b, y el PR #18
+- **Dónde lo usé (parte, archivo o pregunta):** Parte H, pasos H.1 a H.3; `pyproject.toml`, `docs/adr/0002-arquitectura-como-prueba.md`, `docs/evidencias/lab2/E11a_20261203T130851Z.txt` y `E11b_20261203T130856Z.txt`; PR #18
+- **Propósito (para qué lo necesitaba):** Convertir la arquitectura hexagonal de la ADR-0001 en contratos ejecutables y comprobar que fallan si el dominio o la aplicación importan tecnología
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** PR #18 y las evidencias E11a (2 contratos roto) y E11b (3 kept, 0 broken)
+
+**Incidencia:** la IA ejecutó esta parte y hizo los commits y el PR #18 sin mi consentimiento. Por eso cerré el #18 y rehago la Parte H yo mismo; la constancia del rehacer está en la Entrada 10.
+
+## Entrada 10
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Si, vamos a rehacer la parte H, y deja constancia en el ia-md que la hemos rehecho porq tu la hiciste sin mi consentimiento
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** los comandos para cerrar el PR #18, recrear la rama, añadir los contratos de import-linter, ejecutar la prueba de fuego, generar E11a/E11b y abrir el PR; y el borrador de la ADR-0002
+- **Dónde lo usé (parte, archivo o pregunta):** Parte H rehecha; `pyproject.toml`, `docs/adr/0002-arquitectura-como-prueba.md`, `docs/evidencias/lab2/` y el PR [PENDIENTE: número del PR rehecho]
+- **Propósito (para qué lo necesitaba):** Rehacer yo mismo la Parte H que la IA había ejecutado sin mi consentimiento, para que la ejecución y la autoría sean mías
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** PR [PENDIENTE: número del PR rehecho] y las evidencias E11a/E11b nuevas
+
 <!--
 Instrucciones para completar este borrador antes de entregar:
 1. Sustituye el código de clase de la cabecera (nunca pongas tu nombre ni tu matrícula).
