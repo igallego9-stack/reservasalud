@@ -170,3 +170,18 @@ Instrucciones para completar este borrador antes de entregar:
 5. Borra este comentario y los avisos entre corchetes cuando lo tengas todo.
 6. El commit lo haces tú, no la IA.
 -->
+
+## Entrada 11
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Ya esta, seguimos
+
+  > (La IA continuó con la Parte I: me dio los comandos de pre-commit, SonarQube, Semgrep, el workflow de G1/G2 y el borrador de la ADR-0003. Yo ejecuté los comandos y revisé el resultado.)
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** los comandos y archivos de la Parte I: `.pre-commit-config.yaml`, `sonar-project.properties`, `.semgrep/reservasalud.yml`, `.github/workflows/calidad.yml`, `.github/CODEOWNERS` y el borrador de `docs/adr/0003-eliminar-python-multipart.md`
+- **Dónde lo usé (parte, archivo o pregunta):** Parte I, pasos I.1 a I.5; PR #20
+- **Propósito (para qué lo necesitaba):** Configurar los gates G0, G1 y G2, capturar el rojo de Trivy, eliminar la dependencia vulnerable y preparar la regla de G3
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** PR #20 y las evidencias E13a/E13b
