@@ -103,6 +103,19 @@ He leído la política de uso de IA de la asignatura.
 - **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante con sus palabras]
 - **Evidencia de ejecución:** salida de `gh api repos/igallego9-stack/reservasalud/rulesets --jq '.[] | {name, enforcement}'` con `main protegida` y `enforcement: active`; y la evidencia E2b del paso A.7
 
+## Entrada 7
+
+- **Herramienta:** OpenCode (DeepSeek V4.1 Flash Free)
+- **Prompt (literal, copiado tal cual):**
+
+  > Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request. Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja) y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo.
+
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** la revisión completa de `servicio_citas.py`, guardada en `docs/evidencias/lab2/E8_revision-ia.md`
+- **Dónde lo usé (parte, archivo o pregunta):** Parte F, pasos F.2 y F.3; `docs/revision-estructural.md`
+- **Propósito (para qué lo necesitaba):** Obtener una segunda revisión del servicio heredado y auditar sus aciertos, opiniones y alucinaciones
+- **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E8_revision-ia.md` y el PR de la Parte F
+
 <!--
 Instrucciones para completar este borrador antes de entregar:
 1. Sustituye el código de clase de la cabecera (nunca pongas tu nombre ni tu matrícula).
