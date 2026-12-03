@@ -1,0 +1,51 @@
+== EVIDENCIA E6 · alumno=E017 · repo=igallego9-stack/reservasalud · rama=test/caracterizacion · commit=3811b8e · hora=2026-12-01T19:29:27Z
+== QUÉ DEMUESTRA: Suite de caracterización completa en verde
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/israel/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/israel/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.9, cov-7.1.0, anyio-4.16.0
+collecting ... collected 34 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_con_antelacion_devuelve_204_y_sms PASSED [  2%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_dos_veces_devuelve_409 PASSED [  5%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_cita_inexistente_devuelve_404 PASSED [  8%]
+tests/caracterizacion/test_cancelar_historial.py::test_cita_cancelada_libera_el_hueco PASSED [ 11%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_ordenado_por_fecha_con_estado PASSED [ 14%]
+tests/caracterizacion/test_cancelar_historial.py::test_paciente_sin_citas_recibe_lista_vacia PASSED [ 17%]
+tests/caracterizacion/test_cancelar_historial.py::test_especialidades_devuelve_tres_con_duracion PASSED [ 20%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 23%]
+tests/caracterizacion/test_horario.py::test_horario_fuera_de_particion_valida_devuelve_422[07:45] PASSED [ 26%]
+tests/caracterizacion/test_horario.py::test_horario_fuera_de_particion_valida_devuelve_422[20:00] PASSED [ 29%]
+tests/caracterizacion/test_horario.py::test_horario_fuera_de_particion_valida_devuelve_422[10:07] PASSED [ 32%]
+tests/caracterizacion/test_horario.py::test_horario_dentro_de_particion_valida_devuelve_201[08:00] PASSED [ 35%]
+tests/caracterizacion/test_horario.py::test_horario_dentro_de_particion_valida_devuelve_201[08:15] PASSED [ 38%]
+tests/caracterizacion/test_horario.py::test_horario_dentro_de_particion_valida_devuelve_201[12:00] PASSED [ 41%]
+tests/caracterizacion/test_horario.py::test_horario_dentro_de_particion_valida_devuelve_201[19:30] PASSED [ 44%]
+tests/caracterizacion/test_horario.py::test_limites_horario[07:45] PASSED [ 47%]
+tests/caracterizacion/test_horario.py::test_limites_horario[08:00] PASSED [ 50%]
+tests/caracterizacion/test_horario.py::test_limites_horario[19:30] PASSED [ 52%]
+tests/caracterizacion/test_horario.py::test_limites_horario[19:45] PASSED [ 55%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana_devuelve_422 PASSED [ 58%]
+tests/caracterizacion/test_horario.py::test_cardiologia_a_las_1930_termina_despues_de_cerrar PASSED [ 61%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_dura_45_minutos PASSED [ 64%]
+tests/caracterizacion/test_reservar.py::test_reservar_asigna_primer_profesional_libre PASSED [ 67%]
+tests/caracterizacion/test_reservar.py::test_si_todos_ocupados_devuelve_409 PASSED [ 70%]
+tests/caracterizacion/test_reservar.py::test_telefono_con_spaces_se_normaliza_en_sms PASSED [ 73%]
+tests/caracterizacion/test_reservar.py::test_texto_exacto_sms_confirmacion PASSED [ 76%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios0-Especialidad desconocida] PASSED [ 79%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios1-Faltan datos del paciente] PASSED [ 82%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios2-Tel\xe9fono no v\xe1lido] PASSED [ 85%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios3-Tel\xe9fono no v\xe1lido] PASSED [ 88%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios4-Fecha no v\xe1lida] PASSED [ 91%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios5-No se puede reservar en el pasado] PASSED [ 94%]
+tests/caracterizacion/test_reservar.py::test_dos_citas_cardiologia_1000_y_1015 PASSED [ 97%]
+tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql PASSED [100%]
+
+============================== 34 passed in 2.65s ==============================
+
+== CÓDIGO DE SALIDA: 0
