@@ -1,0 +1,29 @@
+== EVIDENCIA E11b · alumno=E017 · repo=igallego9-stack/reservasalud · rama=build/import-linter · commit=f4a3bc4 · hora=2026-12-03T13:08:56Z
+== QUÉ DEMUESTRA: Tres contratos de arquitectura cumplidos
+== ORDEN: lint-imports
+
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 24 files, 41 dependencies.
+-----------------------------------
+
+Capas: api > adaptadores > aplicacion > dominio KEPT
+El dominio no conoce frameworks ni infraestructura KEPT
+Los casos de uso solo hablan con puertos, no con tecnología KEPT
+
+Contracts: 3 kept, 0 broken.
+
+== CÓDIGO DE SALIDA: 0
