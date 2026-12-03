@@ -156,10 +156,10 @@ He leído la política de uso de IA de la asignatura.
   > Si, vamos a rehacer la parte H, y deja constancia en el ia-md que la hemos rehecho porq tu la hiciste sin mi consentimiento
 
 - **Código recibido (el fragmento, o la ruta del archivo donde está):** los comandos para cerrar el PR #18, recrear la rama, añadir los contratos de import-linter, ejecutar la prueba de fuego, generar E11a/E11b y abrir el PR; y el borrador de la ADR-0002
-- **Dónde lo usé (parte, archivo o pregunta):** Parte H rehecha; `pyproject.toml`, `docs/adr/0002-arquitectura-como-prueba.md`, `docs/evidencias/lab2/` y el PR [PENDIENTE: número del PR rehecho]
+- **Dónde lo usé (parte, archivo o pregunta):** Parte H rehecha; `pyproject.toml`, `docs/adr/0002-arquitectura-como-prueba.md`, `docs/evidencias/lab2/` y el PR #19
 - **Propósito (para qué lo necesitaba):** Rehacer yo mismo la Parte H que la IA había ejecutado sin mi consentimiento, para que la ejecución y la autoría sean mías
 - **Qué hace (con mis palabras; línea a línea si es corto):** [PENDIENTE: lo escribe el estudiante]
-- **Evidencia de ejecución:** PR [PENDIENTE: número del PR rehecho] y las evidencias E11a/E11b nuevas
+- **Evidencia de ejecución:** PR #19 y las evidencias E11a/E11b nuevas
 
 <!--
 Instrucciones para completar este borrador antes de entregar:
