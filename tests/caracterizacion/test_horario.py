@@ -20,12 +20,13 @@ def _sabado_cercano():
 
 # ---------- Partición de equivalencia ----------
 
+
 @pytest.mark.parametrize(
     ("inicio_texto", "espera_422"),
     [
-        ("07:45", True),   # antes de la apertura
-        ("20:00", True),   # después del último inicio permitido
-        ("10:07", True),   # minuto que no es múltiplo de 15
+        ("07:45", True),  # antes de la apertura
+        ("20:00", True),  # después del último inicio permitido
+        ("10:07", True),  # minuto que no es múltiplo de 15
     ],
     ids=["07:45", "20:00", "10:07"],
 )
@@ -41,10 +42,10 @@ def test_horario_fuera_de_particion_valida_devuelve_422(cliente, inicio_texto, e
 @pytest.mark.parametrize(
     ("inicio_texto",),
     [
-        ("08:00",),   # apertura exacta
-        ("08:15",),   # dentro del horario, múltiplo de 15
-        ("12:00",),   # dentro del horario
-        ("19:30",),   # último inicio permitido
+        ("08:00",),  # apertura exacta
+        ("08:15",),  # dentro del horario, múltiplo de 15
+        ("12:00",),  # dentro del horario
+        ("19:30",),  # último inicio permitido
     ],
     ids=["08:00", "08:15", "12:00", "19:30"],
 )
@@ -59,13 +60,14 @@ def test_horario_dentro_de_particion_valida_devuelve_201(cliente, inicio_texto):
 
 # ---------- Valores límite ----------
 
+
 @pytest.mark.parametrize(
     ("inicio_texto", "espera_422"),
     [
-        ("07:45", True),   # justo debajo de apertura (08:00)
+        ("07:45", True),  # justo debajo de apertura (08:00)
         ("08:00", False),  # en el límite de apertura: válido
         ("19:30", False),  # en el límite de último inicio: válido
-        ("19:45", True),   # justo encima de último inicio (19:30 + 15 min)
+        ("19:45", True),  # justo encima de último inicio (19:30 + 15 min)
     ],
     ids=["07:45", "08:00", "19:30", "19:45"],
 )
@@ -83,6 +85,7 @@ def test_limites_horario(cliente, inicio_texto, espera_422):
 
 # ---------- Fin de semana ----------
 
+
 def test_fin_de_semana_devuelve_422(cliente):
     """Sábado o domingo: la consulta no abre."""
     sabado = _sabado_cercano()
@@ -93,6 +96,7 @@ def test_fin_de_semana_devuelve_422(cliente):
 
 
 # ---------- Pregunta incómoda ----------
+
 
 def test_cardiologia_a_las_1930_termina_despues_de_cerrar(cliente):
     """Una cita de cardiología a las 19:30 es aceptada (inicio <= 19:30)

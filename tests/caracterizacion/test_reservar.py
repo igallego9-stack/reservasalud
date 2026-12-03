@@ -42,12 +42,8 @@ def test_si_todos_ocupados_devuelve_409(cliente):
     """Tercera reserva de dermatología a la misma hora (solo hay dos dermatólogos)."""
     inicio = dia_laborable(hora=11)
 
-    cliente.post(
-        "/citas", json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat())
-    )
-    cliente.post(
-        "/citas", json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat())
-    )
+    cliente.post("/citas", json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat()))
+    cliente.post("/citas", json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat()))
 
     r = cliente.post(
         "/citas", json=solicitud(especialidad="dermatologia", inicio=inicio.isoformat())
@@ -127,9 +123,7 @@ def test_dos_citas_cardiologia_1000_y_1015(cliente):
     h10 = dia_laborable(hora=10, minuto=0)
     h1015 = dia_laborable(hora=10, minuto=15)
 
-    r1 = cliente.post(
-        "/citas", json=solicitud(especialidad="cardiologia", inicio=h10.isoformat())
-    )
+    r1 = cliente.post("/citas", json=solicitud(especialidad="cardiologia", inicio=h10.isoformat()))
     assert r1.status_code == 201
     assert r1.json()["profesional"] == "Dra. Lucía Ferrer"
 

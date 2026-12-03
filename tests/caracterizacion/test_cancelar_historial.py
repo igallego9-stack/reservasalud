@@ -9,9 +9,7 @@ from tests.caracterizacion.conftest import dia_laborable, solicitud
 def _reservar_dermatologia(cliente, telefono, hora=10):
     """Reserva una cita de dermatología y devuelve el id."""
     inicio = dia_laborable(hora=hora)
-    r = cliente.post(
-        "/citas", json=solicitud(telefono=telefono, inicio=inicio.isoformat())
-    )
+    r = cliente.post("/citas", json=solicitud(telefono=telefono, inicio=inicio.isoformat()))
     assert r.status_code == 201
     return r.json()["id"], inicio
 
@@ -52,17 +50,13 @@ def test_cita_cancelada_libera_el_hueco(cliente):
     """Tras cancelar, otro paciente puede reservar la misma franja."""
     inicio = dia_laborable(hora=11)
 
-    r1 = cliente.post(
-        "/citas", json=solicitud(telefono="+34600111444", inicio=inicio.isoformat())
-    )
+    r1 = cliente.post("/citas", json=solicitud(telefono="+34600111444", inicio=inicio.isoformat()))
     assert r1.status_code == 201
     cita_id = r1.json()["id"]
 
     cliente.delete(f"/citas/{cita_id}")
 
-    r2 = cliente.post(
-        "/citas", json=solicitud(telefono="+34600111555", inicio=inicio.isoformat())
-    )
+    r2 = cliente.post("/citas", json=solicitud(telefono="+34600111555", inicio=inicio.isoformat()))
     assert r2.status_code == 201
 
 
