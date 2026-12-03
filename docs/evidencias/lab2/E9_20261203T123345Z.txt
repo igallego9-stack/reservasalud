@@ -1,0 +1,17 @@
+== EVIDENCIA E9 · alumno=E017 · repo=igallego9-stack/reservasalud · rama=main · commit=000fa80 · hora=2026-12-03T12:33:45Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio heredado
+== ORDEN: bash -c git log --oneline -8; ls src/citas_api/servicio_citas.py 2>&1; pytest -m caracterizacion -q
+
+000fa80 refactor: arquitectura hexagonal y pruebas de caracterización (Parte G) (#15)
+7d53bbf fix(seguridad): consulta parametrizada en el historial de pacientes (#12)
+da146d5 docs(calidad): plan de ACS v0.1 y ADR-0001 (#10)
+3811b8e docs: diagnóstico de la Parte C y evidencias E4 y E5 (#8)
+40c840e docs: bitácora de la sesión 1 y evidencia E3 (#7)
+3177f7a docs: declaración de uso de IA y evidencias E1 y E2 (#6)
+76733c0 ci: configurar Dependabot para pip y github-actions (#4)
+14730f8 chore: activar la plantilla de Pull Request (#2)
+ls: cannot access 'src/citas_api/servicio_citas.py': No such file or directory
+..................................                                       [100%]
+34 passed, 11 deselected in 2.88s
+
+== CÓDIGO DE SALIDA: 0
