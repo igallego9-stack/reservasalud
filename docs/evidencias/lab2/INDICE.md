@@ -19,3 +19,5 @@
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261203T144151Z.txt](E11b_20261203T144151Z.txt) | `a297282` |  |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261203T153025Z.txt](E13a_20261203T153025Z.txt) | `f354a5d` | [Ejecución 47133004218](https://github.com/igallego9-stack/reservasalud/actions/runs/47133004218) |
 | E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261203T160834Z.txt](E13b_20261203T160834Z.txt) | `dfa099c` | [Ejecución 47140554081](https://github.com/igallego9-stack/reservasalud/actions/runs/47140554081) |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261204T152945Z.txt](E12a_20261204T152945Z.txt) | `5e88cd6` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261204T153103Z.txt](E12b_20261204T153103Z.txt) | `5e88cd6` |  |
