@@ -41,6 +41,42 @@ def normalizar_telefono(telefono: str) -> str:
     return tel
 
 
+def _validar_especialidad(especialidad: str) -> None:
+    if especialidad not in DURACIONES:
+        raise DatosNoValidos("Especialidad desconocida")
+
+
+def _validar_paciente(paciente: str, telefono: str) -> str:
+    if not paciente or not telefono:
+        raise DatosNoValidos("Faltan datos del paciente")
+    return normalizar_telefono(telefono)
+
+
+def _parsear_inicio(inicio_texto: str) -> datetime:
+    try:
+        return datetime.fromisoformat(inicio_texto)
+    except ValueError as exc:
+        raise DatosNoValidos("Fecha no válida") from exc
+
+
+def _validar_dia(inicio: datetime, ahora: datetime) -> None:
+    if inicio < ahora:
+        raise DatosNoValidos("No se puede reservar en el pasado")
+    if inicio.weekday() >= 5:
+        raise DatosNoValidos("La consulta no abre en fin de semana")
+
+
+def _validar_franja(inicio: datetime) -> None:
+    if inicio.minute % PASO_MINUTOS != 0:
+        raise DatosNoValidos("Las citas empiezan cada 15 minutos")
+    if inicio.second != 0:
+        raise DatosNoValidos("Las citas empiezan cada 15 minutos")
+    if inicio.time() < APERTURA:
+        raise DatosNoValidos("Fuera del horario de consulta")
+    if inicio.time() > ULTIMO_INICIO:
+        raise DatosNoValidos("Fuera del horario de consulta")
+
+
 def validar_solicitud(
     paciente: str, telefono: str, especialidad: str, inicio_texto: str, ahora: datetime
 ) -> tuple[str, datetime, datetime]:
@@ -48,23 +84,11 @@ def validar_solicitud(
 
     Devuelve el teléfono normalizado y el intervalo [inicio, fin) de la cita.
     """
-    if especialidad not in DURACIONES:
-        raise DatosNoValidos("Especialidad desconocida")
-    if not paciente or not telefono:
-        raise DatosNoValidos("Faltan datos del paciente")
-    tel = normalizar_telefono(telefono)
-    try:
-        inicio = datetime.fromisoformat(inicio_texto)
-    except ValueError as exc:
-        raise DatosNoValidos("Fecha no válida") from exc
-    if inicio < ahora:
-        raise DatosNoValidos("No se puede reservar en el pasado")
-    if inicio.weekday() >= 5:
-        raise DatosNoValidos("La consulta no abre en fin de semana")
-    if inicio.minute % PASO_MINUTOS != 0 or inicio.second != 0:
-        raise DatosNoValidos("Las citas empiezan cada 15 minutos")
-    if inicio.time() < APERTURA or inicio.time() > ULTIMO_INICIO:
-        raise DatosNoValidos("Fuera del horario de consulta")
+    _validar_especialidad(especialidad)
+    tel = _validar_paciente(paciente, telefono)
+    inicio = _parsear_inicio(inicio_texto)
+    _validar_dia(inicio, ahora)
+    _validar_franja(inicio)
     return tel, inicio, inicio + timedelta(minutes=DURACIONES[especialidad])
 
 
