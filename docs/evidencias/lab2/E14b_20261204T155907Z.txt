@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E017 · repo=igallego9-stack/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=8d441b3 · hora=2026-12-04T15:59:07Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge 22 --squash
+
+X Pull request #22 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
