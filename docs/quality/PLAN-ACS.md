@@ -54,7 +54,7 @@ Un Pull Request está terminado y listo para hacer merge cuando cumple todo esto
 
 ## 6. Estrategia de pruebas  ·  Lab 2 (inicio) y Lab 3
 Usamos una pirámide de pruebas con muchos tests unitarios en la base y pocos tests lentos arriba:
-- **Unitarias (base):** Prueban las reglas de `ServicioCitas` usando dobles en memoria para la base de datos, el correo y el reloj. Se ejecutan con `pytest` sin arrancar Docker.
+- **Unitarias (base):** Prueban las reglas de los casos de uso y del dominio usando dobles en memoria para la base de datos, el correo y el reloj. Se ejecutan con `pytest` sin arrancar Docker.
 - **Integración (medio):** Comprueban que los adaptadores reales hablan bien con PostgreSQL y Mailpit.
 - **Extremo a extremo (cima):** Prueban la API completa con todos los contenedores levantados.
 
@@ -63,10 +63,10 @@ En este Lab 2 separamos el dominio para empezar la base unitaria y llegar al 80 
 ## 7. Quality Gates  ·  Lab 2 (G0–G3), Lab 3 (G5), Lab 4 (G4), Lab 5 (G6)
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| **G0** | `pre-commit` en local con Ruff, Gitleaks e `import-linter` | 0 errores de estilo, 0 secretos y 0 saltos de capa | Hard (bloquea commit) | Autor | Salida de `pre-commit` en terminal |
-| **G1** | CI en GitHub Actions: `build`, `pytest`, Semgrep y Trivy | Build OK, 100 % tests OK y 0 hallazgos altos o críticos de Semgrep y Trivy | Hard (bloquea merge) | Autor / CI | Log de GitHub Actions |
-| **G2** | SonarQube Cloud con perfil «Sonar way» sobre código nuevo | Quality Gate «Passed» (incluye cobertura ≥ 80 %) | Hard (bloquea merge) | Revisor / CI | Panel de SonarQube Cloud |
-| **G3** | Revisión humana en GitHub (`CODEOWNERS` y ruleset) | 1 aprobación obligatoria | Hard (bloquea merge) | Revisor | Check del Pull Request en GitHub |
+| **G0** | `pre-commit` en local con Ruff, Gitleaks e `import-linter` | 0 errores de estilo, 0 secretos y 0 saltos de capa | Hard (bloquea commit) | Autor | E12a (Gitleaks) y E12b (import-linter), más la salida de pre-commit |
+| **G1** | CI en GitHub Actions: `build`, `pytest`, Semgrep y Trivy | Build OK, 100 % tests OK y 0 hallazgos altos o críticos de Semgrep y Trivy | Hard (bloquea merge) | Autor / CI | E13a (Trivy en rojo), E13b (cuatro checks en verde) y E14a (Semgrep) |
+| **G2** | SonarQube Cloud con perfil «Sonar way» sobre código nuevo | Quality Gate «Passed» (incluye cobertura ≥ 80 %) | Hard (bloquea merge) | Revisor / CI | E13b y el panel de SonarQube Cloud |
+| **G3** | Revisión humana en GitHub (`CODEOWNERS` y ruleset) | 1 aprobación obligatoria | Hard (bloquea merge) | Revisor | E14b/E14c y el ruleset main protegida (28493791) |
 | **G4** | Planificado (Lab 4) | Planificado (Lab 4) | Planificado | — | — |
 | **G5** | Planificado (Lab 3) | Planificado (Lab 3) | Planificado | — | — |
 | **G6** | Planificado (Lab 5) | Planificado (Lab 5) | Planificado | — | — |
@@ -86,10 +86,10 @@ En este Lab 2 separamos el dominio para empezar la base unitaria y llegar al 80 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
 | Medida | Valor v0.1 | Valor v1.0.0 |
 |---|---|---|
-| Líneas de código (LOC) | 431 | |
-| Deuda técnica | 89 min (0,7 %) | |
-| Complejidad ciclomática V(G) de `reservar` | 13 | |
-| Vulnerabilidades abiertas | 7 | |
+| Líneas de código (LOC) | 431 | 404 |
+| Deuda técnica | 89 min (0,7 %) | 5 min (0,0 %) |
+| Complejidad ciclomática V(G) de `reservar` | 13 | 3 en ReservarCita.__call__ (máxima del proyecto: 5) |
+| Vulnerabilidades abiertas | 7 | 0 (S6698 corregida) |
 
 ## 13. Riesgos  ·  Lab 2
 | Riesgo | Probabilidad | Impacto | Mitigación |

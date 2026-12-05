@@ -5,7 +5,7 @@ from datetime import datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from citas_api.api.app import Dependencias, crear_app
+from citas_api.api.app import Dependencias, crear_app, dependencias_de_produccion
 from tests.unit.dobles import NotificadorEspia, RelojFijo, RepositorioEnMemoria
 
 AHORA = datetime(2026, 11, 23, 9, 0)  # lunes
@@ -49,3 +49,9 @@ def test_sin_disponibilidad_se_traduce_a_409(cliente):
     assert cliente.post("/citas", json=solicitud).status_code == 201
     assert cliente.post("/citas", json=solicitud).status_code == 201
     assert cliente.post("/citas", json=solicitud).status_code == 409
+
+
+def test_dependencias_de_produccion_exige_database_url(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        dependencias_de_produccion()
