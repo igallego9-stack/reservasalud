@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E017 · repo=igallego9-stack/reservasalud · rama=main · commit=7e51331 · hora=2026-12-05T11:37:22Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/igallego9-stack/reservasalud/releases/assets/836448661","contentType":"application/x-gtar","createdAt":"2026-12-05T11:37:08Z","downloadCount":0,"id":"RA_kwDOWDB5Us4x2zGV","label":"","name":"evidencias-lab2-E017.tar.gz","size":10201,"state":"uploaded","updatedAt":"2026-12-05T11:37:08Z","url":"https://github.com/igallego9-stack/reservasalud/releases/download/v1.0.0/evidencias-lab2-E017.tar.gz"},{"apiUrl":"https://api.github.com/repos/igallego9-stack/reservasalud/releases/assets/836448663","contentType":"application/octet-stream","createdAt":"2026-12-05T11:37:08Z","downloadCount":0,"id":"RA_kwDOWDB5Us4x2zGX","label":"","name":"evidencias-lab2-E017.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-05T11:37:08Z","url":"https://github.com/igallego9-stack/reservasalud/releases/download/v1.0.0/evidencias-lab2-E017.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/igallego9-stack/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
