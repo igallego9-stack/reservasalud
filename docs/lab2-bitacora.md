@@ -29,8 +29,8 @@ Las cifras que pide la guía se copian aquí; el anexo de evidencias las referen
 
 ## Sesión 4 (Partes I y J)
 
-- **Qué hice:** Implanté el pipeline con sus puertas de calidad, audité dependencias, protegí la rama principal con un ruleset (I.5) y avancé en los ajustes de J.1 dejando pendientes los apartados §7, §12, el cambio de versión a 1.0.0 en pyproject.toml y la futura Release (J.2).
-- **Qué medí:** Implanté y probé las puertas G0-G3 (demostrando el bloqueo de G3), detecté 4 CVE altas en python-multipart y, tras los ajustes de código en J.1, bajé la V(G) máxima a 5 dejando la suite en 46 pruebas.
+- **Qué hice:** Implanté el pipeline con sus puertas de calidad, audité dependencias, protegí la rama principal con un ruleset (I.5), cerré los ajustes de J.1 actualizando §7/§12 del plan y la versión a 1.0.0 en pyproject.toml, y publiqué la Release v1.0.0 con el paquete adjunto (J.2).
+- **Qué medí:** Implanté y probé las puertas G0-G3 (demostrando el bloqueo de G3), detecté 4 CVE altas en python-multipart y cerré el proyecto con 46 pruebas, V(G) máxima de 5, 0 vulnerabilidades y una cobertura del 98,7 %.
 - **Qué me bloqueó:** El pipeline saltaba por las 4 CVE altas de python-multipart; además, SonarQube marcó la contraseña por defecto en app.py y Ruff señaló una V(G)=8 que superaba el umbral.
-- **Cómo lo resolví:** Eliminé python-multipart por no usarse y tener 4 CVE altas (ADR-0003), quité la contraseña por defecto en app.py, refactoricé aparte la función compleja para bajar la V(G) a 5 y configuré el ruleset en I.5 (queda pendiente terminar J.1 y publicar la Release v1.0.0 en J.2).
-- **Evidencias:** E12a/E12b (G0 local), E13a/E13b y E14a (pipeline), E14b/E14c (bloqueo de G3), ruleset (I.5), ADR-0003 y E15 (pendiente, J.2).
+- **Cómo lo resolví:** Eliminé python-multipart por no usarse y tener 4 CVE altas (ADR-0003), quité la contraseña por defecto en app.py, refactoricé aparte la función compleja para bajar la V(G) a 5, configuré el ruleset en I.5 y cerré el ciclo publicando la Release v1.0.0 en J.2.
+- **Evidencias:** E12a/E12b (G0 local), E13a/E13b y E14a (pipeline), E14b/E14c (bloqueo de G3), ruleset (I.5), ADR-0003 y E15 (Release v1.0.0).
